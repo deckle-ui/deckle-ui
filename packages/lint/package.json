@@ -6,7 +6,7 @@
   "homepage": "https://deckle-ui.pages.dev",
   "repository": {
     "type": "git",
-    "url": "https://github.com/deckle-ui/deckle-ui.git",
+    "url": "git+https://github.com/deckle-ui/deckle-ui.git",
     "directory": "packages/lint"
   },
   "type": "module",

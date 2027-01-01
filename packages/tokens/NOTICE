@@ -1,0 +1,18 @@
+Deckle UI — Third-Party Notices
+
+1. Bundled Variable Font Subset ("Deckle Sans")
+   Derived from Pretendard Variable (subsetted and renamed in accordance with
+   SIL Open Font License 1.1 Section 3; Reserved Font Name "Pretendard" is not
+   used as the primary font name).
+   - Copyright (c) 2021, Kil Hyung-jin (https://github.com/orioncactus/pretendard)
+   - License: SIL Open Font License, Version 1.1 (OFL-1.1)
+   - Full license text: packages/tokens/fonts/OFL.txt
+   - Note: Under OFL-1.1 Section 1, the Font Software is bundled with this
+     design system software and is never sold by itself.
+
+2. Open-Source Runtime Dependencies
+   - React & React DOM (MIT)
+   - Base UI (@base-ui/react) (MIT)
+   - Tailwind CSS (MIT)
+   - clsx & tailwind-merge (MIT)
+   - Stylelint (MIT)
