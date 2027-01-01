@@ -30,11 +30,40 @@ const SWATCHES = [
   { name: "--dk-slate", hex: "#4a5874", role: "Uncertain state", ratio: "6.56:1 on paper", bg: "bg-slate", fg: "text-sheet" },
 ];
 
+const PRO_PREVIEWS = [
+  {
+    id: "ledger",
+    label: "SplitLedger",
+    src: "/img/pro-split-ledger.png",
+    alt: "SplitLedger component showing local ledger versus expected truth separated by an animated ink divergence wedge",
+    summary:
+      "Animated CSS @property clip-path side-by-side comparison card for reconciliation, state sync, and diff audits.",
+  },
+  {
+    id: "matrix",
+    label: "StatusMatrix",
+    src: "/img/pro-status-matrix.png",
+    alt: "StatusMatrix 32-cell verification grid with 7-state status marks and status filter controls",
+    summary:
+      "Roving-tabindex arrow-key 2D audit grid with live status filters and a 44px mobile group switcher.",
+  },
+  {
+    id: "drawer",
+    label: "DetailDrawer",
+    src: "/img/pro-detail-drawer.png",
+    alt: "DetailDrawer 420px Base UI inspector panel displaying summary, snapshot comparison, rule reference, event timeline, and raw log",
+    summary:
+      "420px Base UI dialog inspector with focus trapping, side-by-side snapshot, tabular timeline, raw log, and copyable repro command.",
+  },
+] as const;
+
 export function App() {
   const [strictLint, setStrictLint] = useState(true);
   const [showSkeleton, setShowSkeleton] = useState(false);
   const [selectedStatus, setSelectedStatus] = useState<StatusKind>("critical");
+  const [activePreview, setActivePreview] = useState<(typeof PRO_PREVIEWS)[number]["id"]>("ledger");
   const [licenseMode, setLicenseMode] = useState<"individual" | "team">("individual");
+  const preview = PRO_PREVIEWS.find((p) => p.id === activePreview) ?? PRO_PREVIEWS[0];
 
   return (
     <div className="min-h-dvh">
@@ -54,6 +83,9 @@ export function App() {
             </a>
             <a href="#primitives" data-tap-target="true" className="inline-flex min-h-11 items-center text-ink2 no-underline hover:text-ink">
               Primitives
+            </a>
+            <a href="#pro-previews" data-tap-target="true" className="inline-flex min-h-11 items-center text-ink2 no-underline hover:text-ink">
+              Workflows
             </a>
             <a href="#pricing" data-tap-target="true" className="inline-flex min-h-11 items-center text-ink2 no-underline hover:text-ink">
               Pro Kit
@@ -239,6 +271,60 @@ npx skills add deckle-ui/deckle-ui`}</code>
               </div>
             </div>
           )}
+        </section>
+
+        {/* Pro Workflows Visual Preview */}
+        <section id="pro-previews" className="space-y-5 border-t border-rule pt-10">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <h2 className="text-2xl font-light tracking-[-0.03em] text-ink">
+                Tested Pro workflows
+              </h2>
+              <p className="mt-1 max-w-[60ch] text-sm text-ink2">
+                Real rendered snapshots from Deckle UI Pro: reconciliation ledgers, keyboard-navigable
+                status matrices, Base UI inspector drawers, A4 printable reports, and Playwright axe-core CI checks.
+              </p>
+            </div>
+            <div
+              role="group"
+              aria-label="Select Pro workflow preview"
+              className="inline-flex flex-wrap gap-1 rounded-card border border-rule3 bg-inset p-1"
+            >
+              {PRO_PREVIEWS.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  aria-pressed={activePreview === item.id}
+                  onClick={() => setActivePreview(item.id)}
+                  className={`min-h-11 rounded-inner px-3 text-xs font-semibold ${
+                    activePreview === item.id
+                      ? "bg-ink text-paper"
+                      : "text-ink2 hover:text-ink"
+                  }`}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <figure className="overflow-hidden rounded-card border border-rule3 bg-sheet shadow-[var(--dk-shadow-focal)]">
+            <img
+              src={preview.src}
+              alt={preview.alt}
+              className="block h-auto w-full border-b border-rule bg-paper"
+            />
+            <figcaption className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-xs text-ink2">
+              <span className="max-w-[60ch]">{preview.summary}</span>
+              <a
+                href="#pricing"
+                data-tap-target="true"
+                className="inline-flex min-h-11 items-center font-semibold text-ink underline"
+              >
+                Included in Pro Kit
+              </a>
+            </figcaption>
+          </figure>
         </section>
 
         {/* Pricing */}

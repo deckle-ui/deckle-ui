@@ -1,6 +1,14 @@
 # Deckle UI
 
-Accessible React 19 + Tailwind CSS v4 + Base UI Swiss-paper light-mode design system with WCAG 2.1 contrast-locked tokens, 7-state shape+letter status marks, and automated CSS/token lint guardrails.
+![Deckle UI — Accessible React status UI with enforced design rules](https://deckle-ui.pages.dev/img/og.png)
+
+Accessible React 19 + Tailwind CSS v4 + Base UI Swiss-paper light-mode design system with WCAG 2.1 contrast-locked tokens, 7-state shape+letter status marks, printable report templates, and automated CSS/token lint guardrails for accessible React dashboards and light-mode SaaS interfaces.
+
+## Pro workflow previews
+
+| SplitLedger (Divergence comparison) | StatusMatrix (Roving-tabindex 2D grid) |
+| --- | --- |
+| ![SplitLedger preview](https://deckle-ui.pages.dev/img/pro-split-ledger.png) | ![StatusMatrix preview](https://deckle-ui.pages.dev/img/pro-status-matrix.png) |
 
 ## Why Deckle UI
 
