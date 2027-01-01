@@ -1,0 +1,84 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "deckle-ui",
+  "homepage": "https://deckle-ui.pages.dev",
+  "items": [
+    {
+      "name": "deckle-tokens",
+      "type": "registry:style",
+      "title": "Deckle UI Swiss-Paper Tokens",
+      "description": "Light-mode warm paper surfaces, ink hierarchy, and WCAG 2.1 contrast-locked tokens.",
+      "files": [
+        {
+          "path": "styles/deckle-tokens.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "styles/deckle-theme.css",
+          "type": "registry:style"
+        }
+      ]
+    },
+    {
+      "name": "status-mark",
+      "type": "registry:ui",
+      "title": "StatusMark",
+      "description": "7-state shape + letter + color accessible status cell (colorblind, forced-colors, print safe).",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "components/ui/status-mark.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "paper-switch",
+      "type": "registry:ui",
+      "title": "PaperSwitch",
+      "description": "Accessible Base UI switch with concentric inner thumb and keyboard support.",
+      "dependencies": [
+        "@base-ui/react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "components/ui/paper-switch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "paper-skeleton",
+      "type": "registry:ui",
+      "title": "PaperSkeleton",
+      "description": "Warm wash structural loading skeletons with zero spinners.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "components/ui/paper-skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

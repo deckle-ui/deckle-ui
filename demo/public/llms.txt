@@ -1,0 +1,27 @@
+# Deckle UI
+
+> Accessible Swiss-paper light-mode React 19 + Tailwind CSS v4 + Base UI design system with WCAG 2.1 contrast-locked tokens, 7-state shape+letter status marks, and automated CSS/token lint guardrails.
+
+## Machine-Readable Artifacts
+- [DESIGN.md](./DESIGN.md): Canonical `@google/design.md` specification (tokens, contrast locks, radii, motion, rules)
+- [SKILL.md](./skills/deckle-ui/SKILL.md): Coding-agent skill instructions (`skills.sh` and `ui-skills.com` compatible)
+- [registry.json](./registry/registry.json): `shadcn`-compatible component registry index (MIT Free Core)
+
+## Packages (MIT License)
+- [packages/tokens/tokens.css](./packages/tokens/tokens.css): Warm paper surfaces, warm ink, hairlines, contrast-locked semantic marks, concentric radii, z-index scale, motion curve
+- [packages/tokens/tailwind-theme.css](./packages/tokens/tailwind-theme.css): Tailwind CSS v4 `@theme` bridge, self-hosted OFL font bindings, base rules, reduced-motion, forced-colors
+- [packages/lint/lint-tokens.mjs](./packages/lint/lint-tokens.mjs): Automated guardrail CLI banning `#fff`/`#000`, `backdrop-blur`, `uppercase`, `100vh`, `dark:`, and contrast violations on `--dk-wash`
+- [packages/lint/stylelint.config.mjs](./packages/lint/stylelint.config.mjs): Stylelint rule set enforcing light-mode-only and zero decorative gradients
+
+## Free Core Components (MIT)
+- `StatusMark`: 7-state color + shape + letter status cell (`pass`, `uncertain`, `fail`, `missing`, `critical`, `timeout`, `skipped`), print and forced-colors safe
+- `PaperSwitch`: Base UI accessible toggle switch with concentric inner thumb
+- `PaperSkeleton`: Warm structural loading skeleton (zero spinners)
+
+## Deckle UI Pro (Commercial One-Time License)
+- Showcase & Docs: `https://deckle-ui.pages.dev`
+- Checkout Individual ($99, 1 developer): `https://buy.polar.sh/polar_cl_DCyIjnRGhOzatR5pvUrttCv7eEzd8dM8DZgiz40lyf1`
+- Checkout Team ($249, up to 5 seats): `https://buy.polar.sh/polar_cl_hizVXBy8vlNJVxDX46VBR6MxhPZ2DEKqyGjE24FLmWj`
+- Checkout Agency ($499, unlimited client projects): `https://buy.polar.sh/polar_cl_qjmebLFkKP4YF0E6lXdAzbwxZSQAsSbiLzL5Y2kXjwh`
+- Pricing: Individual $99 · Team (5 seats) $249 · Agency (unlimited client projects) $499 (perpetual use, 12 months updates)
+- Included Pro Workflows: `SplitLedger` (animated CSS `@property` clip-path comparison card), `StatusMatrix` (roving-tabindex 2D audit grid + filters), `DetailDrawer` (420px Base UI inspector), `ConfirmDialog` (AAA destructive AlertDialog), static zero-form Marketing/Pricing & A4 Printable Report templates, Playwright `@axe-core/playwright` 3-viewport WCAG + 44px tap-target CI harness.

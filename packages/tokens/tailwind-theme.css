@@ -1,0 +1,280 @@
+/* Deckle UI — Tailwind CSS v4 Theme & Core Stylesheet
+ * Light mode ONLY. Zero pure #ffffff / #000000, zero backdrop-filter, zero uppercase.
+ */
+@import "./tokens.css";
+
+@font-face {
+  font-family: "Deckle Sans";
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("/fonts/deckle-latin.woff2") format("woff2");
+  unicode-range: U+0020-00FF, U+00B1, U+00B7, U+00D7, U+2009-202F, U+2032, U+20A9, U+2190-2194, U+2212-2265;
+}
+
+@font-face {
+  font-family: "Deckle Sans";
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("/fonts/deckle-korean.woff2") format("woff2");
+  unicode-range: U+1100-11FF, U+3000-303F, U+3130-318F, U+AC00-D7A3;
+}
+
+@theme {
+  --color-paper: var(--dk-paper);
+  --color-sheet: var(--dk-sheet);
+  --color-inset: var(--dk-inset);
+  --color-ink: var(--dk-ink);
+  --color-ink-hover: var(--dk-ink-hover);
+  --color-ink2: var(--dk-ink2);
+  --color-rule: var(--dk-rule);
+  --color-rule3: var(--dk-rule3);
+  --color-rule4: var(--dk-rule4);
+  --color-accent: var(--dk-accent);
+  --color-accent-text: var(--dk-accent-text);
+  --color-critical: var(--dk-critical);
+  --color-slate: var(--dk-slate);
+  --color-muted-swatch: var(--dk-muted-swatch);
+  --color-wash: var(--dk-wash);
+  --font-sans: var(--dk-sans);
+  --font-mono: var(--dk-mono);
+  --radius-card: var(--dk-radius-card);
+  --radius-control: var(--dk-radius-control);
+  --radius-inner: var(--dk-radius-inner);
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    min-width: 0;
+  }
+
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+    font-family: var(--dk-sans);
+    background-color: var(--dk-paper);
+    color: var(--dk-ink);
+  }
+
+  body {
+    margin: 0;
+    color: var(--dk-ink);
+    background-color: var(--dk-paper);
+    background-image: url("/img/grain.svg");
+    font: 400 15px / 1.5 var(--dk-sans);
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  code,
+  pre {
+    font-family: var(--dk-mono);
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--dk-ink);
+    outline-offset: 2px;
+  }
+}
+
+/* Skip link */
+.dk-skip {
+  position: absolute;
+  left: 12px;
+  top: -80px;
+  z-index: var(--dk-z-toast);
+  background: var(--dk-ink);
+  color: var(--dk-paper);
+  padding: 10px 14px;
+  border-radius: var(--dk-radius-control);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.dk-skip:focus {
+  top: 10px;
+}
+
+/* 7-state accessible status marks (color + shape + letter — never color alone) */
+.dk-mark {
+  display: inline-grid;
+  place-items: center;
+  width: var(--dk-mark-size, 26px);
+  height: var(--dk-mark-size, 26px);
+  border-radius: 3px;
+  border: 0;
+  padding: 0;
+  font: 600 calc(var(--dk-mark-size, 26px) * 0.46) / 1 var(--dk-sans);
+  flex: none;
+  print-color-adjust: exact;
+  transition: transform 140ms var(--dk-ease), opacity 180ms var(--dk-ease);
+}
+
+.dk-mark-pass {
+  background: var(--dk-wash);
+  color: var(--dk-ink2);
+}
+
+.dk-mark-pass::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--dk-ink2);
+}
+
+.dk-mark-uncertain {
+  background: var(--dk-sheet);
+  color: var(--dk-slate);
+  box-shadow: inset 0 0 0 2px var(--dk-slate);
+}
+
+.dk-mark-fail {
+  background: var(--dk-accent);
+  color: var(--dk-ink);
+}
+
+.dk-mark-missing {
+  background: var(--dk-sheet);
+  color: var(--dk-accent-text);
+  box-shadow: inset 0 0 0 2.5px var(--dk-accent);
+}
+
+.dk-mark-critical {
+  background: var(--dk-critical);
+  color: var(--dk-sheet);
+  box-shadow: inset 0 0 0 2px var(--dk-critical), inset 0 0 0 3.5px var(--dk-sheet);
+}
+
+.dk-mark-timeout {
+  background: var(--dk-ink);
+  color: var(--dk-paper);
+  border-radius: 50%;
+}
+
+.dk-mark-skipped {
+  background: var(--dk-hatch);
+  color: var(--dk-ink);
+  box-shadow: 0 0 0 1.5px var(--dk-ink);
+  border-radius: 0;
+}
+
+.dk-mark-skipped > span {
+  background: var(--dk-paper);
+  padding: 1px 3px;
+  outline: 1px solid var(--dk-ink);
+}
+
+/* Primary button micro-interaction */
+.dk-btn-press {
+  transition: transform 140ms var(--dk-ease), background-color 160ms var(--dk-ease), border-color 160ms var(--dk-ease);
+}
+
+.dk-btn-press:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* Accessible Switch styling (Base UI Switch) */
+.dk-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 38px;
+  height: 22px;
+  padding: 2px;
+  border-radius: var(--dk-radius-control);
+  border: 1px solid var(--dk-rule4);
+  background: var(--dk-inset);
+  transition: background-color 160ms var(--dk-ease), border-color 160ms var(--dk-ease);
+  cursor: pointer;
+  flex: none;
+}
+
+.dk-switch[data-checked] {
+  background: var(--dk-ink);
+  border-color: var(--dk-ink);
+}
+
+.dk-switch[data-disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.dk-switch-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: var(--dk-radius-inner);
+  background: var(--dk-sheet);
+  border: 1px solid var(--dk-rule3);
+  transform: translateX(0);
+  transition: transform 160ms var(--dk-ease);
+}
+
+.dk-switch[data-checked] .dk-switch-thumb {
+  transform: translateX(16px);
+  border-color: var(--dk-ink);
+}
+
+/* Structural warm skeleton (zero spinners) */
+@keyframes dk-shimmer {
+  0%,
+  100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.dk-skeleton {
+  background: var(--dk-wash);
+  border-radius: var(--dk-radius-inner);
+  animation: dk-shimmer 1.4s var(--dk-ease) infinite;
+}
+
+/* Non-text active status indicator dot (only on --dk-paper / --dk-sheet) */
+.dk-dot-active {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--dk-accent);
+  flex: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .dk-mark {
+    forced-color-adjust: none;
+    border: 1px solid CanvasText;
+  }
+}

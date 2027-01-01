@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "status-mark",
+  "type": "registry:ui",
+  "title": "StatusMark",
+  "description": "7-state shape + letter + color accessible status cell (colorblind, forced-colors, print safe).",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "files": [
+    {
+      "path": "lib/cn.ts",
+      "type": "registry:lib",
+      "content": "import { clsx, type ClassValue } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]): string {\n  return twMerge(clsx(inputs));\n}\n"
+    },
+    {
+      "path": "components/ui/status-mark.tsx",
+      "type": "registry:ui",
+      "content": "import { cn } from \"./cn\";\n\nexport type StatusKind =\n  | \"pass\"\n  | \"uncertain\"\n  | \"fail\"\n  | \"missing\"\n  | \"critical\"\n  | \"timeout\"\n  | \"skipped\";\n\nexport interface StatusMeta {\n  code: string;\n  label: string;\n  description: string;\n  isFailure: boolean;\n}\n\nexport const STATUS_META: Record<StatusKind, StatusMeta> = {\n  pass: {\n    code: \"\",\n    label: \"Pass\",\n    description: \"Observed state matches expected baseline.\",\n    isFailure: false,\n  },\n  uncertain: {\n    code: \"U\",\n    label: \"Uncertain\",\n    description: \"System reported an explicit unresolved or pending state.\",\n    isFailure: false,\n  },\n  fail: {\n    code: \"W\",\n    label: \"Wrong\",\n    description: \"Observed value diverged from expected truth.\",\n    isFailure: true,\n  },\n  missing: {\n    code: \"L\",\n    label: \"Lost\",\n    description: \"Expected record or event was dropped.\",\n    isFailure: true,\n  },\n  critical: {\n    code: \"D\",\n    label: \"Duplicate\",\n    description: \"Critical duplicate or irreversible side effect detected.\",\n    isFailure: true,\n  },\n  timeout: {\n    code: \"X\",\n    label: \"No answer\",\n    description: \"Target failed to respond before the deadline.\",\n    isFailure: true,\n  },\n  skipped: {\n    code: \"N\",\n    label: \"Not run\",\n    description: \"Case was skipped or not executed in this run.\",\n    isFailure: false,\n  },\n};\n\nexport interface StatusMarkProps {\n  status: StatusKind;\n  size?: number;\n  className?: string;\n  decorative?: boolean;\n}\n\nexport function StatusMark({\n  status,\n  size = 24,\n  className,\n  decorative = true,\n}: StatusMarkProps) {\n  const meta = STATUS_META[status];\n  return (\n    <span\n      className={cn(\"dk-mark\", `dk-mark-${status}`, className)}\n      style={{ [\"--dk-mark-size\" as string]: `${size}px` }}\n      aria-hidden={decorative ? \"true\" : undefined}\n      role={decorative ? undefined : \"img\"}\n      aria-label={decorative ? undefined : `${meta.label}: ${meta.description}`}\n      title={decorative ? undefined : `${meta.label}: ${meta.description}`}\n    >\n      {meta.code ? <span>{meta.code}</span> : null}\n    </span>\n  );\n}\n"
+    }
+  ]
+}

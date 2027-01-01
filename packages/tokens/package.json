@@ -1,0 +1,33 @@
+{
+  "name": "@deckle-ui/tokens",
+  "version": "1.0.0",
+  "description": "Swiss-paper light-mode design tokens, Tailwind v4 @theme bridge, and WCAG 2.1 contrast-locked status marks for accessible React applications.",
+  "license": "MIT",
+  "homepage": "https://deckle-ui.pages.dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/deckle-ui/deckle-ui.git",
+    "directory": "packages/tokens"
+  },
+  "files": [
+    "tokens.css",
+    "tailwind-theme.css",
+    "grain.svg",
+    "fonts"
+  ],
+  "exports": {
+    "./tokens.css": "./tokens.css",
+    "./tailwind-theme.css": "./tailwind-theme.css",
+    "./grain.svg": "./grain.svg"
+  },
+  "keywords": [
+    "design-system",
+    "design-tokens",
+    "tailwind-v4",
+    "swiss-design",
+    "accessibility",
+    "wcag",
+    "light-mode",
+    "status-marks"
+  ]
+}

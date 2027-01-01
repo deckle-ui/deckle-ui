@@ -1,0 +1,31 @@
+{
+  "name": "@deckle-ui/lint",
+  "version": "1.0.0",
+  "description": "Stylelint rules and token guardrail CLI for Deckle UI Swiss-paper light-mode accessibility invariants.",
+  "license": "MIT",
+  "homepage": "https://deckle-ui.pages.dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/deckle-ui/deckle-ui.git",
+    "directory": "packages/lint"
+  },
+  "type": "module",
+  "bin": {
+    "deckle-lint": "./lint-tokens.mjs"
+  },
+  "files": [
+    "stylelint.config.mjs",
+    "lint-tokens.mjs"
+  ],
+  "exports": {
+    "./stylelint": "./stylelint.config.mjs"
+  },
+  "keywords": [
+    "design-system",
+    "stylelint",
+    "wcag",
+    "accessibility",
+    "linter",
+    "ai-guardrails"
+  ]
+}

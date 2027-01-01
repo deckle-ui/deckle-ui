@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "paper-skeleton",
+  "type": "registry:ui",
+  "title": "PaperSkeleton",
+  "description": "Warm wash structural loading skeletons with zero spinners.",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "files": [
+    {
+      "path": "lib/cn.ts",
+      "type": "registry:lib",
+      "content": "import { clsx, type ClassValue } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]): string {\n  return twMerge(clsx(inputs));\n}\n"
+    },
+    {
+      "path": "components/ui/paper-skeleton.tsx",
+      "type": "registry:ui",
+      "content": "import { cn } from \"./cn\";\n\nexport interface PaperSkeletonProps {\n  className?: string;\n}\n\nexport function PaperSkeleton({ className }: PaperSkeletonProps) {\n  return <div className={cn(\"dk-skeleton\", className)} aria-hidden=\"true\" />;\n}\n\nexport function WorkbenchSkeleton({ className }: { className?: string }) {\n  return (\n    <div\n      className={cn(\"space-y-4 p-4\", className)}\n      aria-busy=\"true\"\n      aria-label=\"Loading workspace…\"\n    >\n      <PaperSkeleton className=\"h-12 w-full\" />\n      <div className=\"grid gap-4 lg:grid-cols-[312px_minmax(0,1fr)]\">\n        <div className=\"space-y-3 rounded-card border border-rule bg-sheet p-4\">\n          <PaperSkeleton className=\"h-5 w-32\" />\n          <PaperSkeleton className=\"h-9 w-full\" />\n          <PaperSkeleton className=\"h-9 w-full\" />\n          <PaperSkeleton className=\"h-9 w-full\" />\n        </div>\n        <div className=\"space-y-4\">\n          <PaperSkeleton className=\"h-36 w-full rounded-card\" />\n          <PaperSkeleton className=\"h-56 w-full rounded-card\" />\n        </div>\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

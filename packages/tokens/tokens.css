@@ -1,0 +1,55 @@
+/* Deckle UI — Swiss-Paper Light-Mode Design System Tokens
+ * Light mode ONLY (color-scheme: light). Zero pure #ffffff / #000000.
+ * Verified WCAG 2.1 AA/AAA contrast lock on warm paper surfaces.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --dk-paper: #f7f5f0;
+  --dk-sheet: #fcfbf9;
+  --dk-inset: #f1eee6;
+
+  /* Ink & Hierarchy */
+  --dk-ink: #141414;       /* 16.91:1 on --dk-paper, 17.81:1 on --dk-sheet */
+  --dk-ink-hover: #2b2b2b; /* 13.45:1 with --dk-paper */
+  --dk-ink2: #5c584f;      /* 6.50:1 on --dk-paper, 5.38:1 on --dk-wash */
+
+  /* Structural Rules */
+  --dk-rule: rgba(20, 20, 20, 0.12);
+  --dk-rule3: rgba(20, 20, 20, 0.30);
+  --dk-rule4: rgba(20, 20, 20, 0.50);
+
+  /* Semantic Marks (strict WCAG 2.1 contrast lock) */
+  --dk-accent: #f04a00;      /* Non-text graphics ONLY on --dk-paper/--dk-sheet (3.39:1). Never text <18px, buttons, links, or on --dk-wash (2.80:1). */
+  --dk-accent-text: #c23c00; /* AA vermilion text on --dk-paper (4.89:1) and --dk-inset (4.60:1). Never on --dk-wash (4.04:1). */
+  --dk-critical: #8f2a00;    /* AAA destructive confirm button (8.13:1 with --dk-sheet) & accessible vermilion text on --dk-wash (6.38:1). */
+  --dk-slate: #4a5874;       /* Uncertain/pending border & text (6.56:1 on --dk-paper, 5.42:1 on --dk-wash). */
+  --dk-muted-swatch: #918473;/* Secondary chart/category graphic swatch ONLY (3.35:1 on --dk-paper). Never body/label text. */
+  --dk-wash: #e4e0d6;        /* Quiet tag fill, match cell fill, structural skeletons (13.98:1 with --dk-ink). */
+  --dk-hatch: repeating-linear-gradient(135deg, var(--dk-ink) 0 3px, var(--dk-paper) 3px 6px);
+
+  /* Typography */
+  --dk-sans: "Deckle Sans", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+  --dk-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* Concentric Radii */
+  --dk-radius-card: 8px;    /* Cards, sheets, drawers, modals */
+  --dk-radius-control: 6px; /* Buttons, inputs, switches */
+  --dk-radius-inner: 4px;   /* Nested inner controls inside 4px-padded 8px tracks */
+
+  /* Focal Depth */
+  --dk-shadow-focal: 0 1px 1px rgba(60, 45, 20, 0.05), 0 22px 36px -28px rgba(60, 45, 20, 0.32);
+
+  /* Fixed Z-Index Scale */
+  --dk-z-base: 0;
+  --dk-z-sticky: 10;
+  --dk-z-popover: 20;
+  --dk-z-drawer: 30;
+  --dk-z-modal: 40;
+  --dk-z-toast: 50;
+
+  /* Motion */
+  --dk-ease: cubic-bezier(0.23, 1, 0.32, 1);
+}
