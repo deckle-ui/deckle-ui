@@ -6,6 +6,10 @@ import {
 } from "./components/StatusMark";
 import { PaperSwitch } from "./components/PaperSwitch";
 import { WorkbenchSkeleton } from "./components/PaperSkeleton";
+import { PaperButton } from "./components/PaperButton";
+import { SegmentedControl } from "./components/SegmentedControl";
+import { MetricStrip } from "./components/MetricStrip";
+import { CopyCommand } from "./components/CopyCommand";
 
 const STATUS_LIST: StatusKind[] = [
   "pass",
@@ -55,12 +59,45 @@ const PRO_PREVIEWS = [
     summary:
       "420px Base UI dialog inspector with focus trapping, side-by-side snapshot, tabular timeline, raw log, and copyable repro command.",
   },
+  {
+    id: "audit-log",
+    label: "AuditLog",
+    src: "/img/pro-audit-log.png",
+    alt: "AuditLog chronological activity feed with actor search, status filters, and expandable Before/After JSON diff viewer",
+    summary:
+      "Chronological SOC2 and ops compliance log with actor/action search, StatusMark filters, and inline Before/After JSON diffs.",
+  },
+  {
+    id: "data-table",
+    label: "AuditDataTable",
+    src: "/img/pro-audit-data-table.png",
+    alt: "AuditDataTable sortable verification table with row selection checkboxes, contextual bulk action bar, and tabular metrics",
+    summary:
+      "Sortable, searchable verification table with row checkboxes, bulk action bar, right-aligned tabular numbers, and failure filtering.",
+  },
+  {
+    id: "billing",
+    label: "UsageBillingCard",
+    src: "/img/pro-usage-billing-card.png",
+    alt: "UsageBillingCard showing plan status, three 3px quota progress meters, and ruled invoice history table",
+    summary:
+      "SaaS plan summary, goal-beside-number 3px quota meters with automatic contrast shift at 90%+, and ruled invoice history.",
+  },
+  {
+    id: "shell",
+    label: "WorkbenchShell",
+    src: "/img/pro-workbench-shell.png",
+    alt: "WorkbenchShell 100dvh application layout with sticky topbar, hairline paper sidebar, and overview content area",
+    summary:
+      "Complete 100dvh Swiss-paper app shell with sticky 52px topbar, hairline desktop sidebar, and Base UI mobile navigation drawer.",
+  },
 ] as const;
 
 export function App() {
   const [strictLint, setStrictLint] = useState(true);
   const [showSkeleton, setShowSkeleton] = useState(false);
   const [selectedStatus, setSelectedStatus] = useState<StatusKind>("critical");
+  const [demoRange, setDemoRange] = useState<"7d" | "30d" | "90d">("30d");
   const [activePreview, setActivePreview] = useState<(typeof PRO_PREVIEWS)[number]["id"]>("ledger");
   const [licenseMode, setLicenseMode] = useState<"individual" | "team">("individual");
   const preview = PRO_PREVIEWS.find((p) => p.id === activePreview) ?? PRO_PREVIEWS[0];
@@ -271,6 +308,50 @@ npx skills add deckle-ui/deckle-ui`}</code>
               </div>
             </div>
           )}
+
+          {/* New MIT Core Primitives: MetricStrip, PaperButton, SegmentedControl, CopyCommand */}
+          <MetricStrip
+            ariaLabel="Example verification metrics"
+            items={[
+              { id: "m1", label: "Passed checks", value: "1,284", delta: "+42", baseline: `last ${demoRange}`, status: "pass" },
+              { id: "m2", label: "Divergences", value: "3", delta: "+2", baseline: "above 0 target", attention: true, status: "fail" },
+              { id: "m3", label: "P95 settle", value: "148 ms", delta: "-12 ms", baseline: "vs 200 ms SLO" },
+              { id: "m4", label: "Pending queue", value: null, baseline: "Idle", status: "uncertain" },
+            ]}
+          />
+
+          <div className="grid gap-4 lg:grid-cols-12">
+            <div className="space-y-3 rounded-card border border-rule3 bg-sheet p-4 lg:col-span-6">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="text-sm font-semibold text-ink">PaperButton &amp; SegmentedControl</h3>
+                <SegmentedControl
+                  label="Select metric range"
+                  value={demoRange}
+                  onValueChange={setDemoRange}
+                  options={[
+                    { value: "7d", label: "7d" },
+                    { value: "30d", label: "30d" },
+                    { value: "90d", label: "90d" },
+                  ]}
+                />
+              </div>
+              <div className="flex flex-wrap items-center gap-2 pt-1">
+                <PaperButton variant="primary" size="sm">Primary</PaperButton>
+                <PaperButton variant="secondary" size="sm">Secondary</PaperButton>
+                <PaperButton variant="ghost" size="sm">Ghost</PaperButton>
+                <PaperButton variant="critical" size="sm">Critical AAA</PaperButton>
+                <PaperButton variant="primary" size="sm" loading loadingLabel="Saving…">Save</PaperButton>
+              </div>
+            </div>
+
+            <div className="lg:col-span-6">
+              <CopyCommand
+                label="Install any component via official @deckle-ui shadcn registry"
+                command="npx shadcn@latest add @deckle-ui/metric-strip @deckle-ui/paper-button"
+                tone="ink"
+              />
+            </div>
+          </div>
         </section>
 
         {/* Pro Workflows Visual Preview */}
@@ -382,8 +463,8 @@ npx skills add deckle-ui/deckle-ui`}</code>
               <ul className="my-5 space-y-2 border-t border-rule pt-4 text-xs text-ink2">
                 <li>Swiss-paper CSS tokens &amp; Tailwind v4 theme</li>
                 <li>Stylelint + deckle-lint guardrail CLI</li>
-                <li>StatusMark, PaperSwitch, PaperSkeleton</li>
-                <li>DESIGN.md, SKILL.md, shadcn registry</li>
+                <li>7 MIT primitives (StatusMark, PaperButton, SegmentedControl, MetricStrip, CopyCommand, PaperSwitch, PaperSkeleton)</li>
+                <li>DESIGN.md, SKILL.md, official @deckle-ui shadcn registry</li>
               </ul>
               <a
                 href="#primitives"
@@ -415,11 +496,11 @@ npx skills add deckle-ui/deckle-ui`}</code>
                 <span className="text-xs text-ink2">one-time</span>
               </div>
               <ul className="my-5 space-y-2 border-t border-rule pt-4 text-xs text-ink2">
-                <li>SplitLedger animated divergence comparison card</li>
-                <li>StatusMatrix roving-tabindex grid &amp; filters</li>
-                <li>DetailDrawer &amp; AAA ConfirmDialog (Base UI)</li>
-                <li>Static pricing &amp; A4 printable report templates</li>
-                <li>Playwright axe-core 3-viewport CI audit harness</li>
+                <li>SplitLedger, StatusMatrix, DetailDrawer &amp; ConfirmDialog</li>
+                <li>AuditLog (JSON diffs) &amp; sortable AuditDataTable</li>
+                <li>UsageBillingCard (3px quota meters + invoices)</li>
+                <li>WorkbenchShell (100dvh sidebar + mobile drawer)</li>
+                <li>Static pricing &amp; A4 printable report + Playwright axe-core CI</li>
               </ul>
               <a
                 href={

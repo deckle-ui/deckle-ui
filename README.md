@@ -46,12 +46,16 @@ npx deckle-lint src/
 | Capability | Free Core (MIT) | Pro Kit (One-Time License) |
 | --- | --- | --- |
 | Swiss-paper tokens, Tailwind v4 `@theme`, OFL font subset | Included | Included |
-| `DESIGN.md`, `SKILL.md`, `llms.txt`, `shadcn` registry | Included | Included |
+| `DESIGN.md`, `SKILL.md`, `llms.txt`, official `@deckle-ui` shadcn registry | Included | Included |
 | Stylelint rules + `deckle-lint` token guardrail CLI | Included | Included |
-| `StatusMark` (7-state), `PaperSwitch`, `PaperSkeleton` | Included | Included |
+| 7 Free Primitives (`StatusMark`, `PaperButton`, `SegmentedControl`, `MetricStrip`, `CopyCommand`, `PaperSwitch`, `PaperSkeleton`) | Included | Included |
 | `SplitLedger` (animated `@property` clip-path comparison card) | — | Included |
 | `StatusMatrix` (roving-tabindex 2D grid + filters + mobile switcher) | — | Included |
 | `DetailDrawer` (420px Base UI inspector) & `ConfirmDialog` (AAA) | — | Included |
+| `AuditLog` (searchable activity log + inline Before/After JSON diffs) | — | Included |
+| `AuditDataTable` (sortable, searchable, bulk-selectable verification table) | — | Included |
+| `UsageBillingCard` (plan summary, 3px quota meters, invoice history) | — | Included |
+| `WorkbenchShell` (100dvh topbar, hairline sidebar, Base UI mobile drawer) | — | Included |
 | Zero-form Marketing/Pricing & A4 Printable Report HTML/CSS templates | — | Included |
 | Playwright `@axe-core/playwright` 3-viewport WCAG + 44px tap CI harness | — | Included |
 

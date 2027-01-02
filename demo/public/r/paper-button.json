@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "paper-button",
+  "type": "registry:ui",
+  "title": "PaperButton",
+  "description": "Primary ink, secondary hairline, ghost, and AAA critical buttons with 44px mobile targets and ellipsis loading state.",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "files": [
+    {
+      "path": "lib/cn.ts",
+      "type": "registry:lib",
+      "content": "import { clsx, type ClassValue } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]): string {\n  return twMerge(clsx(inputs));\n}\n"
+    },
+    {
+      "path": "components/ui/paper-button.tsx",
+      "type": "registry:ui",
+      "content": "import type { ButtonHTMLAttributes, ReactNode } from \"react\";\nimport { cn } from \"./cn\";\n\nexport type PaperButtonVariant = \"primary\" | \"secondary\" | \"ghost\" | \"critical\";\nexport type PaperButtonSize = \"sm\" | \"md\";\n\nexport interface PaperButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {\n  variant?: PaperButtonVariant;\n  size?: PaperButtonSize;\n  loading?: boolean;\n  loadingLabel?: string;\n  children: ReactNode;\n}\n\nconst VARIANT_CLASSES: Record<PaperButtonVariant, string> = {\n  primary:\n    \"border border-ink bg-ink text-paper hover:bg-ink-hover\",\n  secondary:\n    \"border border-rule4 bg-sheet text-ink hover:bg-inset hover:border-ink\",\n  ghost:\n    \"border border-transparent bg-transparent text-ink2 hover:bg-inset hover:text-ink\",\n  critical:\n    \"border border-critical bg-critical text-sheet hover:opacity-90\",\n};\n\nconst SIZE_CLASSES: Record<PaperButtonSize, string> = {\n  sm: \"min-h-11 sm:min-h-9 px-3 text-xs\",\n  md: \"min-h-11 px-4 text-sm\",\n};\n\nexport function PaperButton({\n  variant = \"primary\",\n  size = \"md\",\n  loading = false,\n  loadingLabel,\n  disabled,\n  className,\n  type = \"button\",\n  children,\n  ...rest\n}: PaperButtonProps) {\n  const isDisabled = Boolean(disabled || loading);\n  return (\n    <button\n      type={type}\n      disabled={isDisabled}\n      aria-busy={loading || undefined}\n      className={cn(\n        \"dk-btn-press inline-flex items-center justify-center gap-2 rounded-control font-semibold whitespace-nowrap transition-colors disabled:cursor-not-allowed disabled:opacity-45\",\n        VARIANT_CLASSES[variant],\n        SIZE_CLASSES[size],\n        className,\n      )}\n      {...rest}\n    >\n      {loading ? (loadingLabel ?? \"Working…\") : children}\n    </button>\n  );\n}\n"
+    }
+  ]
+}

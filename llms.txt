@@ -13,15 +13,19 @@
 - [packages/lint/lint-tokens.mjs](./packages/lint/lint-tokens.mjs): Automated guardrail CLI banning `#fff`/`#000`, `backdrop-blur`, `uppercase`, `100vh`, `dark:`, and contrast violations on `--dk-wash`
 - [packages/lint/stylelint.config.mjs](./packages/lint/stylelint.config.mjs): Stylelint rule set enforcing light-mode-only and zero decorative gradients
 
-## Free Core Components (MIT)
+## Free Core Components (MIT — official `@deckle-ui` shadcn registry)
 - `StatusMark`: 7-state color + shape + letter status cell (`pass`, `uncertain`, `fail`, `missing`, `critical`, `timeout`, `skipped`), print and forced-colors safe
+- `PaperButton`: Primary ink, secondary hairline, ghost, and AAA critical buttons with 44px mobile touch targets and ellipsis loading state
+- `SegmentedControl`: Keyboard-navigable ARIA radiogroup switcher with concentric 8px inset track and 4px active pill
+- `MetricStrip`: Swiss-paper ruled KPI strip with tabular numerals, baseline context, empty dash state, and optional StatusMark flag
+- `CopyCommand`: Copyable CLI, URL, or token snippet in inset or ink tone with polite aria-live clipboard status
 - `PaperSwitch`: Base UI accessible toggle switch with concentric inner thumb
 - `PaperSkeleton`: Warm structural loading skeleton (zero spinners)
 
-## Deckle UI Pro (Commercial One-Time License)
+## Deckle UI Pro (Commercial One-Time License, v1.1.0)
 - Showcase & Docs: `https://deckle-ui.pages.dev`
 - Checkout Individual ($99, 1 developer): `https://buy.polar.sh/polar_cl_DCyIjnRGhOzatR5pvUrttCv7eEzd8dM8DZgiz40lyf1`
 - Checkout Team ($249, up to 5 seats): `https://buy.polar.sh/polar_cl_hizVXBy8vlNJVxDX46VBR6MxhPZ2DEKqyGjE24FLmWj`
 - Checkout Agency ($499, unlimited client projects): `https://buy.polar.sh/polar_cl_qjmebLFkKP4YF0E6lXdAzbwxZSQAsSbiLzL5Y2kXjwh`
 - Pricing: Individual $99 · Team (5 seats) $249 · Agency (unlimited client projects) $499 (perpetual use, 12 months updates)
-- Included Pro Workflows: `SplitLedger` (animated CSS `@property` clip-path comparison card), `StatusMatrix` (roving-tabindex 2D audit grid + filters), `DetailDrawer` (420px Base UI inspector), `ConfirmDialog` (AAA destructive AlertDialog), static zero-form Marketing/Pricing & A4 Printable Report templates, Playwright `@axe-core/playwright` 3-viewport WCAG + 44px tap-target CI harness.
+- Included Pro Workflows: `SplitLedger`, `StatusMatrix`, `DetailDrawer`, `ConfirmDialog`, `AuditLog` (searchable activity log + JSON diffs), `AuditDataTable` (sortable + bulk actions), `UsageBillingCard` (3px quota meters + invoices), `WorkbenchShell` (100dvh sidebar + Base UI mobile drawer), static zero-form Marketing/Pricing & A4 Printable Report templates, Playwright `@axe-core/playwright` 3-viewport WCAG + 44px tap-target CI harness.

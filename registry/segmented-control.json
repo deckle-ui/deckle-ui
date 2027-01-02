@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "segmented-control",
+  "type": "registry:ui",
+  "title": "SegmentedControl",
+  "description": "Keyboard-navigable ARIA radiogroup switcher with concentric 8px inset track and 4px active pill.",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "files": [
+    {
+      "path": "lib/cn.ts",
+      "type": "registry:lib",
+      "content": "import { clsx, type ClassValue } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]): string {\n  return twMerge(clsx(inputs));\n}\n"
+    },
+    {
+      "path": "components/ui/segmented-control.tsx",
+      "type": "registry:ui",
+      "content": "import { useRef, type KeyboardEvent } from \"react\";\nimport { cn } from \"./cn\";\n\nexport interface SegmentedOption<T extends string = string> {\n  value: T;\n  label: string;\n  badge?: string;\n  disabled?: boolean;\n}\n\nexport interface SegmentedControlProps<T extends string = string> {\n  label: string;\n  options: Array<SegmentedOption<T>>;\n  value: T;\n  onValueChange: (value: T) => void;\n  fullWidth?: boolean;\n  className?: string;\n}\n\nexport function SegmentedControl<T extends string = string>({\n  label,\n  options,\n  value,\n  onValueChange,\n  fullWidth = false,\n  className,\n}: SegmentedControlProps<T>) {\n  const refs = useRef<Array<HTMLButtonElement | null>>([]);\n\n  const handleKeyDown = (e: KeyboardEvent<HTMLButtonElement>, idx: number) => {\n    const enabled = options\n      .map((opt, i) => ({ opt, i }))\n      .filter(({ opt }) => !opt.disabled);\n    if (enabled.length === 0) return;\n\n    const currentPos = enabled.findIndex((x) => x.i === idx);\n    let nextPos = currentPos;\n    if (e.key === \"ArrowRight\" || e.key === \"ArrowDown\") {\n      nextPos = (currentPos + 1) % enabled.length;\n    } else if (e.key === \"ArrowLeft\" || e.key === \"ArrowUp\") {\n      nextPos = (currentPos - 1 + enabled.length) % enabled.length;\n    } else if (e.key === \"Home\") {\n      nextPos = 0;\n    } else if (e.key === \"End\") {\n      nextPos = enabled.length - 1;\n    } else {\n      return;\n    }\n\n    e.preventDefault();\n    const target = enabled[nextPos];\n    onValueChange(target.opt.value);\n    refs.current[target.i]?.focus();\n  };\n\n  return (\n    <div\n      role=\"radiogroup\"\n      aria-label={label}\n      className={cn(\n        \"gap-1 rounded-card border border-rule3 bg-inset p-1\",\n        fullWidth ? \"grid w-full\" : \"inline-flex flex-wrap items-center\",\n        className,\n      )}\n      style={\n        fullWidth\n          ? { gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))` }\n          : undefined\n      }\n    >\n      {options.map((opt, idx) => {\n        const checked = opt.value === value;\n        return (\n          <button\n            key={opt.value}\n            ref={(el) => {\n              refs.current[idx] = el;\n            }}\n            type=\"button\"\n            role=\"radio\"\n            aria-checked={checked}\n            tabIndex={checked ? 0 : -1}\n            disabled={opt.disabled}\n            onClick={() => onValueChange(opt.value)}\n            onKeyDown={(e) => handleKeyDown(e, idx)}\n            className={cn(\n              \"inline-flex min-h-11 sm:min-h-9 items-center justify-center gap-1.5 rounded-inner px-3 text-xs font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-45\",\n              checked\n                ? \"bg-ink text-paper\"\n                : \"bg-transparent text-ink2 hover:bg-sheet hover:text-ink\",\n            )}\n          >\n            <span>{opt.label}</span>\n            {opt.badge ? (\n              <span\n                className={cn(\n                  \"rounded-inner px-1.5 py-0.5 text-[11px] font-semibold tabular-nums\",\n                  checked ? \"bg-paper/15 text-paper\" : \"bg-wash text-ink\",\n                )}\n              >\n                {opt.badge}\n              </span>\n            ) : null}\n          </button>\n        );\n      })}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

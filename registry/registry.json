@@ -79,6 +79,90 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "paper-button",
+      "type": "registry:ui",
+      "title": "PaperButton",
+      "description": "Primary ink, secondary hairline, ghost, and AAA critical buttons with 44px mobile targets and ellipsis loading state.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "components/ui/paper-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "segmented-control",
+      "type": "registry:ui",
+      "title": "SegmentedControl",
+      "description": "Keyboard-navigable ARIA radiogroup switcher with concentric 8px inset track and 4px active pill.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "components/ui/segmented-control.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "metric-strip",
+      "type": "registry:ui",
+      "title": "MetricStrip",
+      "description": "Swiss-paper ruled KPI strip with tabular numerals, baseline context, empty dash state, and optional StatusMark flag.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "components/ui/status-mark.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/metric-strip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "copy-command",
+      "type": "registry:ui",
+      "title": "CopyCommand",
+      "description": "Copyable CLI, URL, or token bar in inset or ink tone with polite aria-live clipboard status.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "components/ui/copy-command.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }
